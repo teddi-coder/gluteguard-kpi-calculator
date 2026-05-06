@@ -6,935 +6,1157 @@
 <title>GluteGuard — Monthly Marketing Check-in</title>
 <style>
 :root {
-  --gg-teal: #0D7A5F;
-  --gg-teal-bg: #E6F4F0;
-  --gg-amber: #92400E;
+  --gg-teal:     #0D7A5F;
+  --gg-teal-bg:  #E6F4F0;
+  --gg-amber:    #92400E;
   --gg-amber-bg: #FEF3C7;
-  --gg-red: #991B1B;
-  --gg-red-bg: #FEE2E2;
-  --gg-blue: #1E40AF;
-  --gg-blue-bg: #DBEAFE;
-  --bg: #F5F5F5;
-  --surface: #FFFFFF;
-  --text: #1A1A1A;
-  --text-muted: #6B7280;
-  --border: #E5E7EB;
+  --gg-red:      #991B1B;
+  --gg-red-bg:   #FEE2E2;
+  --gg-blue:     #1E40AF;
+  --gg-blue-bg:  #DBEAFE;
+  --bg:          #F5F5F5;
+  --surface:     #FFFFFF;
+  --text:        #1A1A1A;
+  --text-muted:  #6B7280;
+  --text-hint:   #9CA3AF;
+  --border:      #E5E7EB;
+  --status-green-bg:  #D1FAE5; --status-green-txt: #065F46;
+  --status-amber-bg:  #FEF3C7; --status-amber-txt: #92400E;
+  --status-red-bg:    #FEE2E2; --status-red-txt:   #991B1B;
+  --status-blue-bg:   #DBEAFE; --status-blue-txt:  #1E40AF;
+  --status-grey-bg:   #F3F4F6; --status-grey-txt:  #6B7280;
 }
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding: 24px 16px 48px;
-}
-
-.page-header {
-  text-align: center;
-  margin-bottom: 24px;
-}
-
-.page-header .wordmark {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--gg-teal);
-  letter-spacing: -0.5px;
-}
-
-.page-header .subtitle {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.card {
-  background: var(--surface);
-  border-radius: 12px;
-  max-width: 760px;
-  margin: 0 auto;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-  overflow: hidden;
-}
-
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:16px}
+.wrap{max-width:800px;margin:0 auto}
+.card{background:var(--surface);border-radius:12px;padding:24px;margin-bottom:16px}
+/* Header */
+.header{text-align:center;padding:24px 24px 16px}
+.header h1{font-size:22px;font-weight:700;color:var(--gg-teal)}
+.header p{font-size:13px;color:var(--text-muted);margin-top:4px}
 /* Tabs */
-.tab-nav {
-  display: flex;
-  gap: 8px;
-  padding: 20px 20px 0;
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-  margin-bottom: -1px;
-  position: relative;
-}
-
-.tab-btn:hover { color: var(--text); border-color: #9CA3AF; }
-
-.tab-btn.active {
-  background: var(--gg-teal);
-  border-color: var(--gg-teal);
-  color: #fff;
-}
-
-.tab-panel { display: none; padding: 24px 20px; }
-.tab-panel.active { display: block; }
-
-/* Month row */
-.month-row {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
-  align-items: center;
-}
-
-.month-row label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-right: 4px;
-}
-
-.month-row select {
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 14px;
-  color: var(--text);
-  background: var(--surface);
-  cursor: pointer;
-}
-
-.month-row select:focus {
-  outline: none;
-  border-color: var(--gg-teal);
-}
-
-/* Section headings */
-.section-heading {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin: 24px 0 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-heading:first-of-type { margin-top: 0; }
-
-.section-note {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 16px}
+.tab-btn{padding:7px 14px;border-radius:20px;border:none;cursor:pointer;font-size:13px;font-weight:500;background:var(--bg);color:var(--text-muted);transition:all .15s}
+.tab-btn.active{background:var(--gg-teal);color:#fff}
+.tab-btn:hover:not(.active){background:#e0e0e0}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+/* Section */
+.section-title{font-size:13px;font-weight:700;color:var(--text);margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.04em}
+.section-note{font-size:11px;color:var(--text-muted);margin-bottom:12px;font-style:italic}
 /* Input grid */
-.input-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 10px;
-}
-
-.input-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px;
-  position: relative;
-}
-
-.input-card label {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 2px;
-}
-
-.input-hint {
-  font-size: 10px;
-  color: #9CA3AF;
-  line-height: 1.4;
-  margin-bottom: 6px;
-}
-
-.input-card input {
-  width: 100%;
-  border: none;
-  border-bottom: 2px solid var(--border);
-  padding: 4px 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  background: transparent;
-  outline: none;
-  transition: border-color 0.15s;
-}
-
-.input-card input:focus { border-bottom-color: var(--gg-teal); }
-
-/* CTA button */
-.cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 28px;
-  padding: 12px 24px;
-  background: var(--gg-teal);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.cta-btn:hover { opacity: 0.88; }
-
-.cta-btn.secondary {
-  background: transparent;
-  color: var(--gg-teal);
-  border: 1px solid var(--gg-teal);
-}
-
-.cta-btn.secondary:hover { background: var(--gg-teal-bg); }
-
-.btn-row {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 28px;
-}
-
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:460px){.input-grid{grid-template-columns:1fr}}
+.input-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;transition:border-color .15s}
+.input-card:focus-within{border-bottom:2px solid var(--gg-teal)}
+.input-card label{display:block;font-size:11px;color:var(--text-muted);font-weight:500;margin-bottom:2px}
+.input-card .hint{font-size:10px;color:var(--text-hint);margin-bottom:4px;line-height:1.3}
+.input-card input{width:100%;border:none;outline:none;font-size:15px;font-weight:600;color:var(--text);background:transparent}
+.input-card input::placeholder{color:var(--text-hint);font-weight:400}
+/* Channel toggles */
+.toggle-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
+.toggle-label{font-size:12px;font-weight:600;color:var(--text-muted);margin-right:4px}
+.ch-pill{padding:5px 12px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s}
+.ch-pill.on{background:var(--text);color:#fff;border-color:var(--text)}
 /* Health bar */
-.health-bar-wrap {
-  margin-bottom: 20px;
-}
-
-.health-bar {
-  height: 8px;
-  border-radius: 8px;
-  background: var(--border);
-  overflow: hidden;
-  display: flex;
-  margin-bottom: 10px;
-}
-
-.health-bar-seg {
-  height: 100%;
-  transition: width 0.3s;
-}
-
-.health-bar-seg.green { background: var(--gg-teal); }
-.health-bar-seg.amber { background: #F59E0B; }
-.health-bar-seg.red { background: #EF4444; }
-.health-bar-seg.grey { background: var(--border); }
-
-.health-summary {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.health-summary strong { color: var(--text); }
-
-/* Results section */
-.results-section-heading {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  margin: 20px 0 10px;
-}
-
-.results-section-heading:first-of-type { margin-top: 0; }
-
-.result-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 10px;
-  margin-bottom: 4px;
-}
-
-.result-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px;
-}
-
-.result-label {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.result-value {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.1;
-  margin-bottom: 4px;
-}
-
-.result-target {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-
-/* Status badges */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.badge-green { background: var(--gg-teal-bg); color: var(--gg-teal); }
-.badge-amber { background: var(--gg-amber-bg); color: var(--gg-amber); }
-.badge-red { background: var(--gg-red-bg); color: var(--gg-red); }
-.badge-blue { background: var(--gg-blue-bg); color: var(--gg-blue); }
-.badge-grey { background: var(--border); color: var(--text-muted); }
-
+.health-bar-wrap{margin-bottom:12px}
+.health-bar{height:8px;border-radius:8px;display:flex;overflow:hidden;background:var(--border)}
+.hb-green{background:var(--status-green-txt)}
+.hb-amber{background:#D97706}
+.hb-red{background:var(--gg-red)}
+.health-summary{font-size:13px;color:var(--text-muted);margin-top:6px}
+/* KPI cards grid */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:460px){.kpi-grid{grid-template-columns:1fr}}
+.kpi-card{background:var(--bg);border-radius:8px;padding:12px 14px}
+.kpi-label{font-size:12px;color:var(--text-muted);font-weight:500;margin-bottom:2px}
+.kpi-value{font-size:22px;font-weight:700;color:var(--text);margin-bottom:2px;line-height:1.1}
+.kpi-target{font-size:10px;color:var(--text-hint);margin-bottom:5px}
+.kpi-source{font-size:10px;color:var(--text-muted);background:var(--border);display:inline-block;padding:2px 7px;border-radius:20px;margin-top:4px}
+.kpi-note{font-size:10px;color:var(--text-muted);margin-top:3px;font-style:italic}
+/* Badges */
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-green{background:var(--status-green-bg);color:var(--status-green-txt)}
+.badge-amber{background:var(--status-amber-bg);color:var(--status-amber-txt)}
+.badge-red{background:var(--status-red-bg);color:var(--status-red-txt)}
+.badge-blue{background:var(--status-blue-bg);color:var(--status-blue-txt)}
+.badge-grey{background:var(--status-grey-bg);color:var(--status-grey-txt)}
+/* Buttons */
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600;background:var(--gg-teal);color:#fff;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text-muted)}
+.btn-outline:hover{background:var(--bg)}
 /* Info notice */
-.info-notice {
-  font-size: 12px;
-  color: var(--gg-blue);
-  background: var(--gg-blue-bg);
-  border-radius: 6px;
-  padding: 8px 12px;
-  margin-bottom: 10px;
-}
-
-/* Tab 3 explanation cards */
-.explain-card {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 12px;
-}
-
-.explain-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  gap: 8px;
-}
-
-.explain-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.explain-icon {
-  font-size: 16px;
-}
-
-.explain-meta {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-}
-
-.explain-body {
-  font-size: 14px;
-  color: var(--text);
-  line-height: 1.6;
-}
-
-.explain-action {
-  font-size: 13px;
-  color: var(--gg-teal);
-  font-weight: 500;
-  margin-top: 10px;
-  line-height: 1.5;
-  padding-top: 10px;
-  border-top: 1px solid var(--gg-teal-bg);
-}
-
+.info-notice{background:var(--gg-blue-bg);border-left:3px solid var(--gg-blue);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--gg-blue);margin-bottom:16px}
+/* Commercial cards */
+.comm-section-title{font-size:12px;font-weight:700;color:var(--text-muted);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.no-data-placeholder{color:var(--text-hint);font-size:13px;font-style:italic;padding:12px 0}
+/* Benchmarks */
+.bench-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.bench-row:last-child{border-bottom:none}
+.bench-left{flex:1;min-width:0}
+.bench-name{font-size:14px;font-weight:700;color:var(--text)}
+.bench-sub{font-size:11px;color:var(--text-muted)}
+.bench-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:130px}
+.bench-val{font-size:14px;font-weight:700;color:var(--text)}
+.bench-bar-wrap{width:100px;height:6px;border-radius:4px;background:var(--border);overflow:hidden}
+.bench-bar-fill{height:100%;border-radius:4px}
 /* Footer */
-.page-footer {
-  text-align: center;
-  margin-top: 32px;
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-  body { padding: 16px 12px 40px; }
-  .tab-nav { gap: 6px; padding: 16px 16px 0; }
-  .tab-btn { padding: 7px 12px; font-size: 12px; }
-  .tab-panel { padding: 20px 16px; }
-  .input-grid { grid-template-columns: 1fr 1fr; }
-  .result-grid { grid-template-columns: 1fr 1fr; }
-  .result-value { font-size: 20px; }
-  .month-row { flex-wrap: wrap; }
-}
+.footer{text-align:center;font-size:11px;color:var(--text-muted);padding:16px 0 8px}
+.footer a{color:var(--text-muted);text-decoration:none}
+.footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<div class="wrap">
+  <div class="card header">
+    <h1>GluteGuard</h1>
+    <p>Monthly marketing check-in</p>
+  </div>
 
-<div class="page-header">
-  <div class="wordmark">GluteGuard</div>
-  <div class="subtitle">Monthly Marketing Check-in</div>
+  <div class="card" style="padding-bottom:0">
+    <div class="tabs" id="tab-nav">
+      <button class="tab-btn active" data-tab="inputs">Inputs</button>
+      <button class="tab-btn" data-tab="results">KPI results</button>
+      <button class="tab-btn" data-tab="commercial">Commercial</button>
+      <button class="tab-btn" data-tab="benchmarks">Benchmarks</button>
+    </div>
+
+    <!-- ===================== TAB 1: INPUTS ===================== -->
+    <div class="tab-panel active" id="tab-inputs">
+
+      <!-- Month selector -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+        <span style="font-size:12px;font-weight:600;color:var(--text-muted)">Month:</span>
+        <select id="sel-month" style="padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-weight:500;background:var(--surface);cursor:pointer">
+          <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+          <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+          <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+          <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+        </select>
+        <select id="sel-year" style="padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-weight:500;background:var(--surface);cursor:pointer"></select>
+      </div>
+
+      <!-- Channel toggles -->
+      <div class="toggle-row">
+        <span class="toggle-label">Active channels:</span>
+        <button class="ch-pill on" data-ch="meta">Meta ads</button>
+        <button class="ch-pill on" data-ch="google">Google ads</button>
+        <button class="ch-pill on" data-ch="tiktok">TikTok ads</button>
+        <button class="ch-pill on" data-ch="email">Email</button>
+        <button class="ch-pill on" data-ch="social">Organic social</button>
+      </div>
+
+      <!-- WEBSITE -->
+      <div id="section-website">
+        <div class="section-title">Website</div>
+        <div class="input-grid">
+          <div class="input-card">
+            <label>Total sessions</label>
+            <div class="hint">GA4 — all channels</div>
+            <input type="number" min="0" id="sessions" placeholder="e.g. 56100">
+          </div>
+          <div class="input-card">
+            <label>Store locator sessions</label>
+            <div class="hint">GA4 — visits to the "where to buy" page</div>
+            <input type="number" min="0" id="storeLocator" placeholder="e.g. 8347">
+          </div>
+          <div class="input-card">
+            <label>Engagement rate (%)</label>
+            <div class="hint">GA4 engagement overview — not bounce rate</div>
+            <input type="number" min="0" id="engRate" placeholder="e.g. 18.8">
+          </div>
+          <div class="input-card">
+            <label>Website conversion rate (%)</label>
+            <div class="hint">Purchases ÷ sessions × 100</div>
+            <input type="number" min="0" id="cvRate" placeholder="e.g. 2.1">
+          </div>
+        </div>
+      </div>
+
+      <!-- META ADS -->
+      <div id="section-meta">
+        <div class="section-title">Meta ads</div>
+        <div class="input-grid">
+          <div class="input-card">
+            <label>Ad spend ($)</label>
+            <div class="hint">Meta Ads Manager — all campaigns</div>
+            <input type="number" min="0" id="metaSpend" placeholder="e.g. 6933">
+          </div>
+          <div class="input-card">
+            <label>Impressions</label>
+            <div class="hint">Meta Ads Manager</div>
+            <input type="number" min="0" id="metaImps" placeholder="e.g. 1690000">
+          </div>
+          <div class="input-card">
+            <label>Link clicks</label>
+            <div class="hint">Link clicks only — not post clicks</div>
+            <input type="number" min="0" id="metaClicks" placeholder="e.g. 26900">
+          </div>
+          <div class="input-card">
+            <label>Landing page views</label>
+            <div class="hint">Fewer than clicks is normal</div>
+            <input type="number" min="0" id="metaLPV" placeholder="e.g. 17029">
+          </div>
+          <div class="input-card">
+            <label>Reach</label>
+            <div class="hint">Unique people reached</div>
+            <input type="number" min="0" id="metaReach" placeholder="e.g. 850000">
+          </div>
+          <div class="input-card">
+            <label>CPM ($)</label>
+            <div class="hint">Cost per 1,000 impressions</div>
+            <input type="number" min="0" id="metaCPM" placeholder="e.g. 4.10">
+          </div>
+          <div class="input-card">
+            <label>Purchases from Meta</label>
+            <div class="hint">Meta-attributed conversions</div>
+            <input type="number" min="0" id="metaConv" placeholder="e.g. 120">
+          </div>
+          <div class="input-card">
+            <label>Revenue from Meta ($)</label>
+            <div class="hint">Meta-attributed revenue</div>
+            <input type="number" min="0" id="metaRev" placeholder="e.g. 24000">
+          </div>
+        </div>
+      </div>
+
+      <!-- GOOGLE ADS -->
+      <div id="section-google">
+        <div class="section-title">Google ads</div>
+        <div class="input-grid">
+          <div class="input-card">
+            <label>Ad spend ($)</label>
+            <div class="hint">Google Ads — all campaigns</div>
+            <input type="number" min="0" id="gSpend" placeholder="e.g. 3200">
+          </div>
+          <div class="input-card">
+            <label>Impressions</label>
+            <div class="hint">Google Ads dashboard</div>
+            <input type="number" min="0" id="gImps" placeholder="e.g. 45000">
+          </div>
+          <div class="input-card">
+            <label>Clicks</label>
+            <div class="hint">Google Ads dashboard</div>
+            <input type="number" min="0" id="gClicks" placeholder="e.g. 2100">
+          </div>
+          <div class="input-card">
+            <label>Conversions</label>
+            <div class="hint">Google-attributed purchases</div>
+            <input type="number" min="0" id="gConv" placeholder="e.g. 65">
+          </div>
+          <div class="input-card">
+            <label>Revenue from Google ($)</label>
+            <div class="hint">Google-attributed revenue</div>
+            <input type="number" min="0" id="gRev" placeholder="e.g. 9800">
+          </div>
+          <div class="input-card">
+            <label>Search impression share (%)</label>
+            <div class="hint">Google Ads — competitive metrics</div>
+            <input type="number" min="0" id="searchIS" placeholder="e.g. 10">
+          </div>
+          <div class="input-card">
+            <label>Lost IS — rank (%)</label>
+            <div class="hint">Impressions lost to lower ad rank</div>
+            <input type="number" min="0" id="lostIS" placeholder="e.g. 68">
+          </div>
+          <div class="input-card">
+            <label>Brand impressions (GSC)</label>
+            <div class="hint">Google Search Console — brand queries</div>
+            <input type="number" min="0" id="brandImps" placeholder="e.g. 9000">
+          </div>
+        </div>
+      </div>
+
+      <!-- TIKTOK ADS -->
+      <div id="section-tiktok">
+        <div class="section-title">TikTok ads</div>
+        <div class="input-grid">
+          <div class="input-card">
+            <label>Ad spend ($)</label>
+            <div class="hint">TikTok Ads Manager</div>
+            <input type="number" min="0" id="ttSpend" placeholder="e.g. 2000">
+          </div>
+          <div class="input-card">
+            <label>Impressions</label>
+            <div class="hint">TikTok Ads Manager</div>
+            <input type="number" min="0" id="ttImps" placeholder="e.g. 300000">
+          </div>
+          <div class="input-card">
+            <label>Clicks</label>
+            <div class="hint">TikTok Ads Manager</div>
+            <input type="number" min="0" id="ttClicks" placeholder="e.g. 4500">
+          </div>
+          <div class="input-card">
+            <label>Video views (2s+)</label>
+            <div class="hint">2-second video views</div>
+            <input type="number" min="0" id="ttViews" placeholder="e.g. 90000">
+          </div>
+          <div class="input-card">
+            <label>Conversions</label>
+            <div class="hint">TikTok-attributed purchases</div>
+            <input type="number" min="0" id="ttConv" placeholder="e.g. 30">
+          </div>
+          <div class="input-card">
+            <label>Revenue from TikTok ($)</label>
+            <div class="hint">TikTok-attributed revenue</div>
+            <input type="number" min="0" id="ttRev" placeholder="e.g. 6000">
+          </div>
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+      <div id="section-email">
+        <div class="section-title">Email</div>
+        <div class="input-grid">
+          <div class="input-card">
+            <label>Active subscribers</label>
+            <div class="hint">Total active list size</div>
+            <input type="number" min="0" id="emailSubs" placeholder="e.g. 12000">
+          </div>
+          <div class="input-card">
+            <label>Emails sent</label>
+            <div class="hint">Total sends this month</div>
+            <input type="number" min="0" id="emailSent" placeholder="e.g. 36000">
+          </div>
+          <div class="input-card">
+            <label>Open rate (%)</label>
+            <div class="hint">Opens ÷ delivered × 100</div>
+            <input type="number" min="0" id="emailOpen" placeholder="e.g. 39.48">
+          </div>
+          <div class="input-card">
+            <label>Click rate (%)</label>
+            <div class="hint">Clicks ÷ delivered × 100</div>
+            <input type="number" min="0" id="emailClick" placeholder="e.g. 3.2">
+          </div>
+          <div class="input-card">
+            <label>Unsubscribe rate (%)</label>
+            <div class="hint">Unsubs ÷ delivered × 100</div>
+            <input type="number" min="0" id="emailUnsub" placeholder="e.g. 0.15">
+          </div>
+          <div class="input-card">
+            <label>Revenue from email ($)</label>
+            <div class="hint">Email-attributed revenue</div>
+            <input type="number" min="0" id="emailRev" placeholder="e.g. 5400">
+          </div>
+        </div>
+      </div>
+
+      <!-- ORGANIC SOCIAL -->
+      <div id="section-social">
+        <div class="section-title">Organic social</div>
+        <div class="input-grid">
+          <div class="input-card">
+            <label>Instagram reach</label>
+            <div class="hint">Meta Insights — organic only</div>
+            <input type="number" min="0" id="igReach" placeholder="e.g. 45000">
+          </div>
+          <div class="input-card">
+            <label>Instagram saves</label>
+            <div class="hint">Total saves across all posts</div>
+            <input type="number" min="0" id="igSaves" placeholder="e.g. 58">
+          </div>
+          <div class="input-card">
+            <label>Instagram profile visits</label>
+            <div class="hint">Meta Insights</div>
+            <input type="number" min="0" id="igProfile" placeholder="e.g. 3200">
+          </div>
+          <div class="input-card">
+            <label>Facebook post clicks</label>
+            <div class="hint">Link clicks on all posts</div>
+            <input type="number" min="0" id="fbClicks" placeholder="e.g. 800">
+          </div>
+          <div class="input-card">
+            <label>Facebook page reach</label>
+            <div class="hint">Meta Insights — organic</div>
+            <input type="number" min="0" id="fbReach" placeholder="e.g. 12000">
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMERCIAL -->
+      <div id="section-commercial">
+        <div class="section-title">Commercial</div>
+        <div class="section-note">Optional — update with actuals when you have them.</div>
+        <div class="input-grid">
+          <div class="input-card">
+            <label>Total orders</label>
+            <div class="hint">All channels combined</div>
+            <input type="number" min="0" id="orders" placeholder="e.g. 340">
+          </div>
+          <div class="input-card">
+            <label>Average order value ($)</label>
+            <div class="hint">Total revenue ÷ orders</div>
+            <input type="number" min="0" id="aov" placeholder="e.g. 62">
+          </div>
+          <div class="input-card">
+            <label>New customers</label>
+            <div class="hint">First-time buyers</div>
+            <input type="number" min="0" id="newCust" placeholder="e.g. 210">
+          </div>
+          <div class="input-card">
+            <label>Returning customers</label>
+            <div class="hint">Repeat buyers</div>
+            <input type="number" min="0" id="retCust" placeholder="e.g. 130">
+          </div>
+          <div class="input-card">
+            <label>Gross margin (%)</label>
+            <div class="hint">Revenue minus COGS ÷ revenue</div>
+            <input type="number" min="0" id="margin" placeholder="e.g. 55">
+          </div>
+          <div class="input-card">
+            <label>Avg customer lifespan (months)</label>
+            <div class="hint">How long a typical customer stays active</div>
+            <input type="number" min="0" id="lifespan" placeholder="e.g. 14">
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="goTab('results')">See KPI results →</button>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <!-- ===================== TAB 2: RESULTS ===================== -->
+    <div class="tab-panel" id="tab-results">
+      <div id="results-content">
+        <p style="color:var(--text-hint);font-size:13px;padding:12px 0">Enter data on the Inputs tab to see results.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="goTab('commercial')">View commercial →</button>
+        <button class="btn btn-outline" onclick="goTab('benchmarks')">See benchmarks →</button>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <!-- ===================== TAB 3: COMMERCIAL ===================== -->
+    <div class="tab-panel" id="tab-commercial">
+      <div id="commercial-content">
+        <p style="color:var(--text-hint);font-size:13px;padding:12px 0">Enter commercial data on the Inputs tab to see this section.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goTab('inputs')">← Back to inputs</button>
+        <button class="btn" onclick="goTab('benchmarks')">See benchmarks →</button>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <!-- ===================== TAB 4: BENCHMARKS ===================== -->
+    <div class="tab-panel" id="tab-benchmarks">
+      <div id="benchmarks-content">
+        <p style="color:var(--text-hint);font-size:13px;padding:12px 0">Enter data in the Inputs tab to see your benchmarks.</p>
+      </div>
+      <div class="btn-row" style="margin-top:16px">
+        <a href="mailto:hello@hedgehogmarketing.com.au?subject=GluteGuard%20KPI%20review%20request" class="btn" style="text-decoration:none;display:inline-block">Ask Hedgehog to review ↗</a>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Powered by Hedgehog Marketing &middot; <a href="guide.html">Team guide</a>
+  </div>
 </div>
-
-<div class="card">
-  <div class="tab-nav">
-    <button class="tab-btn active" data-tab="tab1">Enter your numbers</button>
-    <button class="tab-btn" data-tab="tab2">How are we tracking?</button>
-    <button class="tab-btn" data-tab="tab3">What does this mean?</button>
-  </div>
-
-  <!-- TAB 1 -->
-  <div class="tab-panel active" id="tab1">
-    <div class="month-row">
-      <label>Month</label>
-      <select id="selMonth">
-        <option value="January">January</option>
-        <option value="February">February</option>
-        <option value="March">March</option>
-        <option value="April">April</option>
-        <option value="May">May</option>
-        <option value="June">June</option>
-        <option value="July">July</option>
-        <option value="August">August</option>
-        <option value="September">September</option>
-        <option value="October">October</option>
-        <option value="November">November</option>
-        <option value="December">December</option>
-      </select>
-      <select id="selYear"></select>
-    </div>
-
-    <div class="section-heading">Website activity</div>
-    <div class="input-grid">
-      <div class="input-card">
-        <label for="sessions">Total website sessions</label>
-        <div class="input-hint">From Google Analytics — total visits to the site</div>
-        <input type="number" id="sessions" min="0" placeholder="e.g. 56100">
-      </div>
-      <div class="input-card">
-        <label for="storeLocator">Store locator visits</label>
-        <div class="input-hint">Visits to the "where to buy" or store locator page</div>
-        <input type="number" id="storeLocator" min="0" placeholder="e.g. 8347">
-      </div>
-      <div class="input-card">
-        <label for="engRate">Website engagement rate (%)</label>
-        <div class="input-hint">% of visitors who engaged (from GA4 — not bounce rate)</div>
-        <input type="number" id="engRate" min="0" max="100" step="0.1" placeholder="e.g. 20.5">
-      </div>
-    </div>
-
-    <div class="section-heading">Meta ads (Facebook &amp; Instagram)</div>
-    <div class="input-grid">
-      <div class="input-card">
-        <label for="metaSpend">Total ad spend this month ($)</label>
-        <div class="input-hint">Total budget spent across all active Meta campaigns</div>
-        <input type="number" id="metaSpend" min="0" step="0.01" placeholder="e.g. 6933">
-      </div>
-      <div class="input-card">
-        <label for="metaClicks">Total ad clicks</label>
-        <div class="input-hint">Clicks on your ads (from Meta Ads Manager)</div>
-        <input type="number" id="metaClicks" min="0" placeholder="e.g. 26900">
-      </div>
-      <div class="input-card">
-        <label for="metaLPV">Landing page views</label>
-        <div class="input-hint">People who actually loaded your page after clicking — fewer than clicks is normal</div>
-        <input type="number" id="metaLPV" min="0" placeholder="e.g. 17029">
-      </div>
-    </div>
-
-    <div class="section-heading">Email marketing</div>
-    <div class="input-grid">
-      <div class="input-card">
-        <label for="emailOpen">Email open rate (%)</label>
-        <div class="input-hint">% of subscribers who opened your emails this month</div>
-        <input type="number" id="emailOpen" min="0" max="100" step="0.01" placeholder="e.g. 39.48">
-      </div>
-    </div>
-
-    <div class="section-heading">Social media</div>
-    <div class="input-grid">
-      <div class="input-card">
-        <label for="igSaves">Instagram posts saved</label>
-        <div class="input-hint">Total saves across all posts this month — high-intent signal</div>
-        <input type="number" id="igSaves" min="0" placeholder="e.g. 58">
-      </div>
-      <div class="input-card">
-        <label for="fbClicks">Facebook post clicks</label>
-        <div class="input-hint">Clicks on any link in your Facebook posts</div>
-        <input type="number" id="fbClicks" min="0" placeholder="e.g. 214">
-      </div>
-    </div>
-
-    <div class="section-heading">Business results (optional)</div>
-    <div class="section-note">Optional — fill in if you have the data, but you don't need these to use the tool.</div>
-    <div class="input-grid">
-      <div class="input-card">
-        <label for="orders">Orders this month</label>
-        <div class="input-hint">Total completed orders</div>
-        <input type="number" id="orders" min="0" placeholder="e.g. 142">
-      </div>
-      <div class="input-card">
-        <label for="aov">Average order value ($)</label>
-        <div class="input-hint">Average spend per order</div>
-        <input type="number" id="aov" min="0" step="0.01" placeholder="e.g. 49.90">
-      </div>
-      <div class="input-card">
-        <label for="newCust">New customers this month</label>
-        <div class="input-hint">First-time buyers only</div>
-        <input type="number" id="newCust" min="0" placeholder="e.g. 89">
-      </div>
-      <div class="input-card">
-        <label for="retCust">Repeat customers this month</label>
-        <div class="input-hint">Returning buyers</div>
-        <input type="number" id="retCust" min="0" placeholder="e.g. 53">
-      </div>
-    </div>
-
-    <button class="cta-btn" onclick="goToTab('tab2')">See how we're tracking →</button>
-  </div>
-
-  <!-- TAB 2 -->
-  <div class="tab-panel" id="tab2">
-    <div class="health-bar-wrap">
-      <div class="health-bar" id="healthBar">
-        <div class="health-bar-seg green" id="hbGreen" style="width:0%"></div>
-        <div class="health-bar-seg amber" id="hbAmber" style="width:0%"></div>
-        <div class="health-bar-seg red" id="hbRed" style="width:0%"></div>
-        <div class="health-bar-seg grey" id="hbGrey" style="width:100%"></div>
-      </div>
-      <div class="health-summary" id="healthSummary">Enter your numbers to see your results.</div>
-    </div>
-
-    <div class="results-section-heading">Website</div>
-    <div class="result-grid">
-      <div class="result-card" id="rc-engRate"></div>
-      <div class="result-card" id="rc-storeRate"></div>
-      <div class="result-card" id="rc-sessions"></div>
-    </div>
-
-    <div class="results-section-heading">Advertising</div>
-    <div class="result-grid">
-      <div class="result-card" id="rc-cpc"></div>
-      <div class="result-card" id="rc-lpvRate"></div>
-      <div class="result-card" id="rc-metaSpend"></div>
-    </div>
-
-    <div class="results-section-heading">Email &amp; social</div>
-    <div class="result-grid">
-      <div class="result-card" id="rc-emailOpen"></div>
-      <div class="result-card" id="rc-igSaves"></div>
-      <div class="result-card" id="rc-fbClicks"></div>
-    </div>
-
-    <div id="businessResultsSection" style="display:none">
-      <div class="results-section-heading">Business results</div>
-      <div class="info-notice">Commercial KPIs are estimated — update with actuals when available.</div>
-      <div class="result-grid" id="businessResultsGrid"></div>
-    </div>
-
-    <div class="btn-row">
-      <button class="cta-btn" onclick="goToTab('tab3')">Explain what this means →</button>
-      <button class="cta-btn secondary" id="shareBtn" onclick="openShareEmail()">Share with Hedgehog →</button>
-    </div>
-  </div>
-
-  <!-- TAB 3 -->
-  <div class="tab-panel" id="tab3">
-    <div id="explainCards"></div>
-    <div class="btn-row">
-      <button class="cta-btn secondary" onclick="goToTab('tab1')">← Update my numbers</button>
-    </div>
-  </div>
-</div>
-
-<div class="page-footer">Powered by Hedgehog Marketing · <a href="guide.html" style="color: var(--text-muted); font-size: 11px;">Team guide</a></div>
 
 <script>
-// ── Init month/year selectors ──────────────────────────────────────────────
-(function initSelectors() {
+// ─── Tab navigation ───────────────────────────────────────────────
+function goTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  if (name === 'results') renderResults();
+  if (name === 'commercial') renderCommercial();
+  if (name === 'benchmarks') renderBenchmarks();
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => goTab(b.dataset.tab)));
+
+// ─── Month/year selectors ─────────────────────────────────────────
+(function initDate() {
   const now = new Date();
-  const selMonth = document.getElementById('selMonth');
-  const selYear = document.getElementById('selYear');
-  selMonth.value = selMonth.options[now.getMonth()].value;
-  const yr = now.getFullYear();
-  for (let y = yr - 1; y <= yr + 1; y++) {
+  const m = now.getMonth();
+  const y = now.getFullYear();
+  document.getElementById('sel-month').value = m;
+  const ySel = document.getElementById('sel-year');
+  for (let yr = y - 2; yr <= y + 1; yr++) {
     const o = document.createElement('option');
-    o.value = y; o.textContent = y;
-    if (y === yr) o.selected = true;
-    selYear.appendChild(o);
+    o.value = yr; o.textContent = yr;
+    if (yr === y) o.selected = true;
+    ySel.appendChild(o);
   }
 })();
 
-// ── Tab navigation ─────────────────────────────────────────────────────────
-function goToTab(id) {
-  document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.tab === id);
-  });
-  document.querySelectorAll('.tab-panel').forEach(p => {
-    p.classList.toggle('active', p.id === id);
-  });
-  if (id === 'tab2') renderTab2();
-  if (id === 'tab3') renderTab3();
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function getMonthLabel() {
+  return MONTHS[+document.getElementById('sel-month').value] + ' ' + document.getElementById('sel-year').value;
 }
 
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => goToTab(btn.dataset.tab));
+// ─── Channel state ────────────────────────────────────────────────
+const CH_SECTIONS = {meta:'section-meta',google:'section-google',tiktok:'section-tiktok',email:'section-email',social:'section-social'};
+const chState = {meta:true,google:true,tiktok:true,email:true,social:true};
+
+document.querySelectorAll('.ch-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ch = btn.dataset.ch;
+    chState[ch] = !chState[ch];
+    btn.classList.toggle('on', chState[ch]);
+    const sec = CH_SECTIONS[ch];
+    if (sec) document.getElementById(sec).style.display = chState[ch] ? '' : 'none';
+  });
 });
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-function val(id) {
-  const v = parseFloat(document.getElementById(id).value);
-  return isNaN(v) || v < 0 ? null : v;
+// ─── Value helpers ────────────────────────────────────────────────
+function v(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  const val = parseFloat(el.value);
+  return isNaN(val) ? null : val;
 }
 
-function fmt(v, type) {
-  if (v === null || v === undefined) return '—';
-  if (type === 'pct') return v.toFixed(1) + '%';
-  if (type === 'currency') return '$' + v.toFixed(2);
-  if (type === 'whole') return Math.round(v).toLocaleString('en-AU');
-  return v;
+function fmtPct(n)  { return n.toFixed(1) + '%'; }
+function fmtCur(n)  { return '$' + n.toFixed(2); }
+function fmtMul(n)  { return n.toFixed(2) + '×'; }
+function fmtNum(n)  { return Math.round(n).toLocaleString('en-AU'); }
+function fmtMon(n)  { return n.toFixed(1) + ' months'; }
+
+// ─── Badge helpers ────────────────────────────────────────────────
+function badge(cls, text) {
+  return '<span class="badge badge-' + cls + '">' + text + '</span>';
 }
 
-function statusClass(status) {
-  return { green: 'badge-green', amber: 'badge-amber', red: 'badge-red', blue: 'badge-blue', nodata: 'badge-grey' }[status];
+function statusBadge(status) {
+  if (status === 'green') return badge('green', 'On track');
+  if (status === 'amber') return badge('amber', 'Watch');
+  if (status === 'red')   return badge('red',   'Below target');
+  if (status === 'info')  return badge('blue',  'Info');
+  return badge('grey', 'No data');
 }
 
-function statusLabel(status) {
-  return { green: 'On track', amber: 'Needs attention', red: 'Below target', blue: 'Tracking', nodata: 'No data' }[status];
+// ─── KPI card builder ─────────────────────────────────────────────
+function kpiCard(label, value, target, status, source, note) {
+  const valStr = value !== null ? value : '—';
+  const badgeHtml = statusBadge(status);
+  return `<div class="kpi-card">
+    <div class="kpi-label">${label}</div>
+    <div class="kpi-value">${valStr}</div>
+    <div class="kpi-target">${target}</div>
+    ${badgeHtml}
+    <br><span class="kpi-source">${source}</span>
+    ${note ? '<div class="kpi-note">' + note + '</div>' : ''}
+  </div>`;
 }
 
-function resultCardHTML(label, displayVal, target, status) {
-  return `
-    <div class="result-label">${label}</div>
-    <div class="result-value">${displayVal}</div>
-    ${target ? `<div class="result-target">Target: ${target}</div>` : '<div class="result-target"></div>'}
-    <span class="badge ${statusClass(status)}">${statusLabel(status)}</span>
-  `;
+// ─── Status evaluators ────────────────────────────────────────────
+// Normal: high is good
+function statusNorm(val, green, amber) {
+  if (val === null) return 'nodata';
+  if (val >= green) return 'green';
+  if (val >= amber) return 'amber';
+  return 'red';
+}
+// Inverted: low is good
+function statusInv(val, green, amber) {
+  if (val === null) return 'nodata';
+  if (val <= green) return 'green';
+  if (val <= amber) return 'amber';
+  return 'red';
+}
+// Inverted strict < (not <=)
+function statusInvStrict(val, green, amber) {
+  if (val === null) return 'nodata';
+  if (val < green) return 'green';
+  if (val < amber) return 'amber';
+  return 'red';
 }
 
-// ── KPI calculation ────────────────────────────────────────────────────────
-function calcKPIs() {
-  const sessions   = val('sessions');
-  const store      = val('storeLocator');
-  const engRate    = val('engRate');
-  const metaSpend  = val('metaSpend');
-  const metaClicks = val('metaClicks');
-  const metaLPV    = val('metaLPV');
-  const emailOpen  = val('emailOpen');
-  const igSaves    = val('igSaves');
-  const fbClicks   = val('fbClicks');
-  const orders     = val('orders');
-  const aov        = val('aov');
-  const newCust    = val('newCust');
-  const retCust    = val('retCust');
+// ─── Health bar ───────────────────────────────────────────────────
+let lastScored = {green:0, amber:0, red:0, total:0};
 
-  const kpis = {};
+function buildHealthBar(scored) {
+  lastScored = scored;
+  const {green, amber, red, total} = scored;
+  if (total === 0) return '<div class="health-bar"><div class="hb-green" style="width:100%"></div></div><div class="health-summary">No data entered yet</div>';
+  const gp = (green/total*100).toFixed(1);
+  const ap = (amber/total*100).toFixed(1);
+  const rp = (red/total*100).toFixed(1);
+  return `<div class="health-bar">
+    <div class="hb-green" style="width:${gp}%"></div>
+    <div class="hb-amber" style="width:${ap}%"></div>
+    <div class="hb-red"   style="width:${rp}%"></div>
+  </div>
+  <div class="health-summary">${getMonthLabel()} &middot; <strong>${green}</strong> on track &middot; <strong>${amber}</strong> watch &middot; <strong>${red}</strong> below target &middot; ${total} KPIs tracked</div>`;
+}
 
-  // Website engagement rate
-  if (engRate !== null) {
-    let status = engRate >= 20 ? 'green' : engRate >= 15 ? 'amber' : 'red';
-    kpis.engRate = { value: engRate, display: fmt(engRate, 'pct'), target: '≥ 20%', status };
-  } else {
-    kpis.engRate = { value: null, display: '—', target: '≥ 20%', status: 'nodata' };
+// ─── Render: KPI Results ──────────────────────────────────────────
+function renderResults() {
+  const scored = {green:0, amber:0, red:0, total:0};
+
+  function scoreKPI(status) {
+    if (status === 'green') { scored.green++; scored.total++; }
+    else if (status === 'amber') { scored.amber++; scored.total++; }
+    else if (status === 'red') { scored.red++; scored.total++; }
+    // info/nodata: not counted
   }
 
-  // Store locator rate
-  if (sessions !== null && sessions > 0 && store !== null) {
-    const rate = store / sessions * 100;
-    let status = rate >= 1 ? 'green' : rate >= 0.5 ? 'amber' : 'red';
-    kpis.storeRate = { value: rate, display: fmt(rate, 'pct'), target: '≥ 1% of sessions', status };
-  } else {
-    kpis.storeRate = { value: null, display: '—', target: '≥ 1% of sessions', status: 'nodata' };
+  let html = '';
+
+  // ── WEBSITE ──
+  html += '<div class="section-title">Website</div><div class="kpi-grid">';
+
+  // Engagement rate — show even if null
+  {
+    const val = v('engRate');
+    const st = statusNorm(val, 20, 15);
+    scoreKPI(st);
+    html += kpiCard('Engagement rate', val !== null ? fmtPct(val) : null, 'Target ≥ 20%', st === 'nodata' ? 'nodata' : st, 'GA4', null);
+  }
+  // Store locator rate — show even if null
+  {
+    const sl = v('storeLocator'), sess = v('sessions');
+    let val = null, st = 'nodata';
+    if (sl !== null && sess !== null && sess > 0) {
+      val = sl / sess * 100;
+      st = statusNorm(val, 1, 0.5);
+      scoreKPI(st);
+    }
+    html += kpiCard('Store locator rate', val !== null ? fmtPct(val) : null, 'Target ≥ 1% of sessions', st, 'GA4', null);
+  }
+  // Website conversion rate — hide if null
+  {
+    const val = v('cvRate');
+    if (val !== null) {
+      const st = statusNorm(val, 2, 1);
+      scoreKPI(st);
+      html += kpiCard('Website conversion rate', fmtPct(val), 'Target ≥ 2%', st, 'GA4', null);
+    }
+  }
+  // Total sessions — info only, show even if null
+  {
+    const val = v('sessions');
+    html += kpiCard('Total sessions', val !== null ? fmtNum(val) : null, 'Track vs prior month', 'info', 'GA4', null);
+  }
+  html += '</div>';
+
+  // ── META ADS ──
+  if (chState.meta) {
+    html += '<div class="section-title">Meta ads</div><div class="kpi-grid">';
+
+    // CPC — show even if null
+    {
+      const sp = v('metaSpend'), cl = v('metaClicks');
+      let val = null, st = 'nodata';
+      if (sp !== null && cl !== null && cl > 0) { val = sp / cl; st = statusInv(val, 0.30, 0.50); scoreKPI(st); }
+      html += kpiCard('CPC', val !== null ? fmtCur(val) : null, 'Target ≤ $0.30', st, 'Meta Ads Manager', null);
+    }
+    // CTR — show even if null
+    {
+      const cl = v('metaClicks'), im = v('metaImps');
+      let val = null, st = 'nodata';
+      if (cl !== null && im !== null && im > 0) { val = cl / im * 100; st = statusNorm(val, 1.5, 0.8); scoreKPI(st); }
+      html += kpiCard('CTR', val !== null ? fmtPct(val) : null, 'Target ≥ 1.5%', st, 'Meta Ads Manager', null);
+    }
+    // CPM — show even if null
+    {
+      const val = v('metaCPM');
+      const st = val !== null ? statusInv(val, 8, 12) : 'nodata';
+      if (val !== null) scoreKPI(st);
+      html += kpiCard('CPM', val !== null ? fmtCur(val) : null, 'Target ≤ $8.00', st, 'Meta Ads Manager', null);
+    }
+    // Click-to-LPV — show even if null
+    {
+      const lpv = v('metaLPV'), cl = v('metaClicks');
+      let val = null, st = 'nodata';
+      if (lpv !== null && cl !== null && cl > 0) { val = lpv / cl * 100; st = statusNorm(val, 60, 45); scoreKPI(st); }
+      html += kpiCard('Click-to-LPV rate', val !== null ? fmtPct(val) : null, 'Target ≥ 60%', st, 'Meta Ads Manager', null);
+    }
+    // ROAS — hide if metaRev null or 0
+    {
+      const rev = v('metaRev'), sp = v('metaSpend');
+      if (rev !== null && rev > 0 && sp !== null && sp > 0) {
+        const val = rev / sp;
+        const st = statusNorm(val, 3, 2);
+        scoreKPI(st);
+        html += kpiCard('ROAS', fmtMul(val), 'Target ≥ 3×', st, 'Meta Ads Manager', null);
+      }
+    }
+    // CPA — hide if metaConv null or 0
+    {
+      const conv = v('metaConv'), sp = v('metaSpend');
+      if (conv !== null && conv > 0 && sp !== null) {
+        const val = sp / conv;
+        const st = statusInv(val, 50, 100);
+        scoreKPI(st);
+        html += kpiCard('CPA', fmtCur(val), 'Target ≤ $100', st, 'Meta Ads Manager', null);
+      }
+    }
+    // Reach — info only, hide if null
+    {
+      const val = v('metaReach');
+      if (val !== null) html += kpiCard('Reach', fmtNum(val), 'Track vs prior month', 'info', 'Meta Ads Manager', null);
+    }
+    // Frequency — info only, hide if null
+    {
+      const im = v('metaImps'), re = v('metaReach');
+      if (im !== null && re !== null && re > 0) {
+        const val = im / re;
+        html += kpiCard('Frequency', fmtMul(val), 'Info only', 'info', 'Meta Ads Manager', '< 3× avoids fatigue');
+      }
+    }
+    html += '</div>';
   }
 
-  // Sessions (tracking only)
-  kpis.sessions = {
-    value: sessions,
-    display: sessions !== null ? fmt(sessions, 'whole') : '—',
-    target: null,
-    status: sessions !== null ? 'blue' : 'nodata'
-  };
+  // ── GOOGLE ADS ──
+  if (chState.google) {
+    html += '<div class="section-title">Google ads</div><div class="kpi-grid">';
 
-  // CPC
-  if (metaSpend !== null && metaClicks !== null && metaClicks > 0) {
-    const cpc = metaSpend / metaClicks;
-    let status = cpc <= 0.30 ? 'green' : cpc <= 0.50 ? 'amber' : 'red';
-    kpis.cpc = { value: cpc, display: fmt(cpc, 'currency'), target: '≤ $0.30', status };
-  } else {
-    kpis.cpc = { value: null, display: '—', target: '≤ $0.30', status: 'nodata' };
+    // CPC — show even if null
+    {
+      const sp = v('gSpend'), cl = v('gClicks');
+      let val = null, st = 'nodata';
+      if (sp !== null && cl !== null && cl > 0) { val = sp / cl; st = statusInv(val, 1.50, 2.50); scoreKPI(st); }
+      html += kpiCard('CPC', val !== null ? fmtCur(val) : null, 'Target ≤ $1.50', st, 'Google Ads', null);
+    }
+    // CTR — show even if null
+    {
+      const cl = v('gClicks'), im = v('gImps');
+      let val = null, st = 'nodata';
+      if (cl !== null && im !== null && im > 0) { val = cl / im * 100; st = statusNorm(val, 3, 1.5); scoreKPI(st); }
+      html += kpiCard('CTR', val !== null ? fmtPct(val) : null, 'Target ≥ 3%', st, 'Google Ads', null);
+    }
+    // Search impression share — show even if null
+    {
+      const val = v('searchIS');
+      const st = val !== null ? statusNorm(val, 10, 6) : 'nodata';
+      if (val !== null) scoreKPI(st);
+      html += kpiCard('Search impression share', val !== null ? fmtPct(val) : null, 'Target ≥ 10%', st, 'Google Ads', null);
+    }
+    // Lost IS rank — show even if null (inverted strict <)
+    {
+      const val = v('lostIS');
+      const st = val !== null ? statusInvStrict(val, 70, 80) : 'nodata';
+      if (val !== null) scoreKPI(st);
+      html += kpiCard('Lost IS — rank', val !== null ? fmtPct(val) : null, 'Target < 70%', st, 'Google Ads', null);
+    }
+    // Brand impressions — show even if null
+    {
+      const val = v('brandImps');
+      const st = val !== null ? statusNorm(val, 7500, 5000) : 'nodata';
+      if (val !== null) scoreKPI(st);
+      html += kpiCard('Brand impressions (GSC)', val !== null ? fmtNum(val) : null, 'Target ≥ 7,500', st, 'Google Search Console', null);
+    }
+    // ROAS — hide if gRev null or 0
+    {
+      const rev = v('gRev'), sp = v('gSpend');
+      if (rev !== null && rev > 0 && sp !== null && sp > 0) {
+        const val = rev / sp;
+        const st = statusNorm(val, 3, 2);
+        scoreKPI(st);
+        html += kpiCard('ROAS', fmtMul(val), 'Target ≥ 3×', st, 'Google Ads', null);
+      }
+    }
+    // CPA — hide if gConv null or 0
+    {
+      const conv = v('gConv'), sp = v('gSpend');
+      if (conv !== null && conv > 0 && sp !== null) {
+        const val = sp / conv;
+        const st = statusInv(val, 50, 100);
+        scoreKPI(st);
+        html += kpiCard('CPA', fmtCur(val), 'Target ≤ $100', st, 'Google Ads', null);
+      }
+    }
+    html += '</div>';
   }
 
-  // LPV rate
-  if (metaClicks !== null && metaClicks > 0 && metaLPV !== null) {
-    const rate = metaLPV / metaClicks * 100;
-    let status = rate >= 60 ? 'green' : rate >= 45 ? 'amber' : 'red';
-    kpis.lpvRate = { value: rate, display: fmt(rate, 'pct'), target: '≥ 60%', status };
-  } else {
-    kpis.lpvRate = { value: null, display: '—', target: '≥ 60%', status: 'nodata' };
+  // ── TIKTOK ADS ──
+  if (chState.tiktok) {
+    html += '<div class="section-title">TikTok ads</div><div class="kpi-grid">';
+
+    // CPC — show even if null
+    {
+      const sp = v('ttSpend'), cl = v('ttClicks');
+      let val = null, st = 'nodata';
+      if (sp !== null && cl !== null && cl > 0) { val = sp / cl; st = statusInv(val, 0.50, 1.00); scoreKPI(st); }
+      html += kpiCard('CPC', val !== null ? fmtCur(val) : null, 'Target ≤ $0.50', st, 'TikTok Ads Manager', null);
+    }
+    // CTR — show even if null
+    {
+      const cl = v('ttClicks'), im = v('ttImps');
+      let val = null, st = 'nodata';
+      if (cl !== null && im !== null && im > 0) { val = cl / im * 100; st = statusNorm(val, 1, 0.5); scoreKPI(st); }
+      html += kpiCard('CTR', val !== null ? fmtPct(val) : null, 'Target ≥ 1%', st, 'TikTok Ads Manager', null);
+    }
+    // Video view rate — show even if null
+    {
+      const vv = v('ttViews'), im = v('ttImps');
+      let val = null, st = 'nodata';
+      if (vv !== null && im !== null && im > 0) { val = vv / im * 100; st = statusNorm(val, 20, 10); scoreKPI(st); }
+      html += kpiCard('Video view rate', val !== null ? fmtPct(val) : null, 'Target ≥ 20%', st, 'TikTok Ads Manager', null);
+    }
+    // ROAS — hide if ttRev null or 0
+    {
+      const rev = v('ttRev'), sp = v('ttSpend');
+      if (rev !== null && rev > 0 && sp !== null && sp > 0) {
+        const val = rev / sp;
+        const st = statusNorm(val, 2, 1.5);
+        scoreKPI(st);
+        html += kpiCard('ROAS', fmtMul(val), 'Target ≥ 2×', st, 'TikTok Ads Manager', null);
+      }
+    }
+    // CPA — hide if ttConv null or 0
+    {
+      const conv = v('ttConv'), sp = v('ttSpend');
+      if (conv !== null && conv > 0 && sp !== null) {
+        const val = sp / conv;
+        const st = statusInv(val, 50, 100);
+        scoreKPI(st);
+        html += kpiCard('CPA', fmtCur(val), 'Target ≤ $100', st, 'TikTok Ads Manager', null);
+      }
+    }
+    // Total spend — info only, hide if null
+    {
+      const val = v('ttSpend');
+      if (val !== null) html += kpiCard('Total spend', fmtCur(val), 'Track vs prior month', 'info', 'TikTok Ads Manager', null);
+    }
+    html += '</div>';
   }
 
-  // Meta spend (tracking only)
-  kpis.metaSpend = {
-    value: metaSpend,
-    display: metaSpend !== null ? '$' + metaSpend.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—',
-    target: null,
-    status: metaSpend !== null ? 'blue' : 'nodata'
-  };
+  // ── EMAIL ──
+  if (chState.email) {
+    html += '<div class="section-title">Email</div><div class="kpi-grid">';
 
-  // Email open rate
-  if (emailOpen !== null) {
-    let status = emailOpen >= 35 ? 'green' : emailOpen >= 26.84 ? 'amber' : 'red';
-    kpis.emailOpen = { value: emailOpen, display: fmt(emailOpen, 'pct'), target: '≥ 35%', status };
-  } else {
-    kpis.emailOpen = { value: null, display: '—', target: '≥ 35%', status: 'nodata' };
+    // Open rate — show even if null
+    {
+      const val = v('emailOpen');
+      const st = val !== null ? statusNorm(val, 35, 26.84) : 'nodata';
+      if (val !== null) scoreKPI(st);
+      html += kpiCard('Open rate', val !== null ? fmtPct(val) : null, 'Target ≥ 35%', st, 'Email platform', null);
+    }
+    // Click rate — hide if null
+    {
+      const val = v('emailClick');
+      if (val !== null) {
+        const st = statusNorm(val, 2.5, 1.5);
+        scoreKPI(st);
+        html += kpiCard('Click rate', fmtPct(val), 'Target ≥ 2.5%', st, 'Email platform', null);
+      }
+    }
+    // Unsubscribe rate — hide if null
+    {
+      const val = v('emailUnsub');
+      if (val !== null) {
+        const st = statusInv(val, 0.3, 0.5);
+        scoreKPI(st);
+        html += kpiCard('Unsubscribe rate', fmtPct(val), 'Target ≤ 0.3%', st, 'Email platform', null);
+      }
+    }
+    // Revenue — info only, hide if null
+    {
+      const val = v('emailRev');
+      if (val !== null) html += kpiCard('Revenue', fmtCur(val), 'Track vs prior month', 'info', 'Email platform', null);
+    }
+    html += '</div>';
   }
 
-  // Instagram saves
-  if (igSaves !== null) {
-    let status = igSaves >= 25 ? 'green' : igSaves >= 15 ? 'amber' : 'red';
-    kpis.igSaves = { value: igSaves, display: fmt(igSaves, 'whole'), target: '≥ 25/month', status };
-  } else {
-    kpis.igSaves = { value: null, display: '—', target: '≥ 25/month', status: 'nodata' };
+  // ── ORGANIC SOCIAL ──
+  if (chState.social) {
+    html += '<div class="section-title">Organic social</div><div class="kpi-grid">';
+
+    // IG saves — show even if null
+    {
+      const val = v('igSaves');
+      const st = val !== null ? statusNorm(val, 25, 15) : 'nodata';
+      if (val !== null) scoreKPI(st);
+      html += kpiCard('Instagram saves', val !== null ? fmtNum(val) : null, 'Target ≥ 25/month', st, 'Meta Insights', null);
+    }
+    // IG reach — info only, hide if null
+    {
+      const val = v('igReach');
+      if (val !== null) html += kpiCard('Instagram reach', fmtNum(val), 'Track vs prior month', 'info', 'Meta Insights', null);
+    }
+    // IG profile visits — info only, hide if null
+    {
+      const val = v('igProfile');
+      if (val !== null) html += kpiCard('Instagram profile visits', fmtNum(val), 'Track vs prior month', 'info', 'Meta Insights', null);
+    }
+    // FB post clicks — info only, hide if null
+    {
+      const val = v('fbClicks');
+      if (val !== null) html += kpiCard('Facebook post clicks', fmtNum(val), 'Track vs prior month', 'info', 'Meta Insights', null);
+    }
+    // FB page reach — info only, hide if null
+    {
+      const val = v('fbReach');
+      if (val !== null) html += kpiCard('Facebook page reach', fmtNum(val), 'Track vs prior month', 'info', 'Meta Insights', null);
+    }
+    html += '</div>';
   }
 
-  // Facebook clicks (tracking only)
-  kpis.fbClicks = {
-    value: fbClicks,
-    display: fbClicks !== null ? fmt(fbClicks, 'whole') : '—',
-    target: null,
-    status: fbClicks !== null ? 'blue' : 'nodata'
-  };
+  const container = document.getElementById('results-content');
+  container.innerHTML = '<div class="health-bar-wrap">' + buildHealthBar(scored) + '</div>' + html;
+}
 
-  // Business results
-  const bizCards = [];
+// ─── Render: Commercial ───────────────────────────────────────────
+function renderCommercial() {
+  let html = '';
+  html += '<div class="info-notice">Commercial metrics use estimated inputs — update with actuals when available.</div>';
+
+  const orders = v('orders'), aov = v('aov');
+  const newC = v('newCust'), retC = v('retCust');
+  const margin = v('margin'), lifespan = v('lifespan');
+  const metaRev = v('metaRev'), gRev = v('gRev'), ttRev = v('ttRev'), emailRev = v('emailRev');
+  const metaSpend = v('metaSpend'), gSpend = v('gSpend'), ttSpend = v('ttSpend');
+  const metaConv = v('metaConv'), gConv = v('gConv'), ttConv = v('ttConv');
+
+  // ── Revenue by channel ──
+  html += '<div class="comm-section-title">Revenue by channel</div>';
+  let revenueCards = '';
 
   if (orders !== null && aov !== null) {
-    const rev = orders * aov;
-    bizCards.push({ label: 'Estimated revenue', display: '$' + rev.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), target: null, status: 'blue' });
+    const totalEst = orders * aov;
+    revenueCards += kpiCard('Total revenue (est.)', fmtCur(totalEst), 'orders × AOV', 'info', 'Calculated', null);
   }
 
-  if (newCust !== null && retCust !== null && (newCust + retCust) > 0) {
-    const rate = retCust / (newCust + retCust) * 100;
-    let status = rate >= 35 ? 'green' : rate >= 20 ? 'amber' : 'red';
-    bizCards.push({ label: 'Repeat purchase rate', display: fmt(rate, 'pct'), target: '≥ 35%', status });
+  // Total attributed revenue
+  let attrRev = 0, attrCount = 0;
+  if (chState.meta && metaRev !== null) { attrRev += metaRev; attrCount++; }
+  if (chState.google && gRev !== null)  { attrRev += gRev;    attrCount++; }
+  if (chState.tiktok && ttRev !== null) { attrRev += ttRev;   attrCount++; }
+  if (chState.email  && emailRev !== null) { attrRev += emailRev; attrCount++; }
+  if (attrCount > 0) {
+    revenueCards += kpiCard('Total attributed revenue', fmtCur(attrRev), 'Sum of channel revenues entered', 'info', 'Calculated', null);
+  }
+  if (chState.meta && metaRev !== null)   revenueCards += kpiCard('Meta revenue',   fmtCur(metaRev),   'Meta-attributed', 'info', 'Meta Ads Manager', null);
+  if (chState.google && gRev !== null)    revenueCards += kpiCard('Google revenue',  fmtCur(gRev),    'Google-attributed', 'info', 'Google Ads', null);
+  if (chState.tiktok && ttRev !== null)   revenueCards += kpiCard('TikTok revenue', fmtCur(ttRev),   'TikTok-attributed', 'info', 'TikTok Ads Manager', null);
+  if (chState.email && emailRev !== null) revenueCards += kpiCard('Email revenue',   fmtCur(emailRev), 'Email-attributed',  'info', 'Email platform', null);
+
+  if (revenueCards) {
+    html += '<div class="kpi-grid">' + revenueCards + '</div>';
+  } else {
+    html += '<p class="no-data-placeholder">Enter revenue inputs on the Inputs tab to see channel breakdown.</p>';
   }
 
-  if (metaSpend !== null && newCust !== null && newCust > 0) {
-    const cac = metaSpend / newCust;
-    let status = cac <= 30 ? 'green' : cac <= 60 ? 'amber' : 'red';
-    bizCards.push({ label: 'Cost to acquire a customer', display: fmt(cac, 'currency'), target: '≤ $30', status });
+  // ── Customer economics ──
+  html += '<div class="comm-section-title">Customer economics</div><div class="kpi-grid">';
+
+  // Repeat purchase rate
+  if (newC !== null && retC !== null && (newC + retC) > 0) {
+    const rpr = retC / (newC + retC) * 100;
+    const st = statusNorm(rpr, 35, 20);
+    html += kpiCard('Repeat purchase rate', fmtPct(rpr), 'Target ≥ 35%', st, 'Calculated', null);
   }
 
-  kpis._bizCards = bizCards;
-  kpis._showBiz = (orders !== null || aov !== null || newCust !== null || retCust !== null);
+  // Blended CAC
+  let totalSpend = 0, spendCount = 0;
+  if (chState.meta   && metaSpend !== null) { totalSpend += metaSpend; spendCount++; }
+  if (chState.google && gSpend    !== null) { totalSpend += gSpend;    spendCount++; }
+  if (chState.tiktok && ttSpend   !== null) { totalSpend += ttSpend;   spendCount++; }
+  let blendedCAC = null;
+  if (newC !== null && newC > 0 && spendCount > 0) {
+    blendedCAC = totalSpend / newC;
+    const st = statusInv(blendedCAC, 30, 60);
+    html += kpiCard('Blended CAC', fmtCur(blendedCAC), 'Target ≤ $30', st, 'Calculated', null);
+  }
 
-  return kpis;
+  // Per-channel CPA
+  if (chState.meta && metaConv !== null && metaConv > 0 && metaSpend !== null) {
+    html += kpiCard('Meta CPA', fmtCur(metaSpend / metaConv), 'Spend ÷ conversions', 'info', 'Meta Ads Manager', null);
+  }
+  if (chState.google && gConv !== null && gConv > 0 && gSpend !== null) {
+    html += kpiCard('Google CPA', fmtCur(gSpend / gConv), 'Spend ÷ conversions', 'info', 'Google Ads', null);
+  }
+  if (chState.tiktok && ttConv !== null && ttConv > 0 && ttSpend !== null) {
+    html += kpiCard('TikTok CPA', fmtCur(ttSpend / ttConv), 'Spend ÷ conversions', 'info', 'TikTok Ads Manager', null);
+  }
+
+  html += '</div>';
+
+  // ── LTV modelling ──
+  const totalCust = (newC !== null && retC !== null) ? newC + retC : null;
+  const canLTV = aov !== null && orders !== null && totalCust !== null && totalCust > 0 && lifespan !== null;
+  if (canLTV) {
+    html += '<div class="comm-section-title">LTV modelling</div><div class="kpi-grid">';
+    const ltv = aov * (orders / totalCust) * lifespan;
+    html += kpiCard('Customer LTV', fmtCur(ltv), 'AOV × purchase freq × lifespan', 'info', 'Calculated', null);
+
+    if (blendedCAC !== null && blendedCAC > 0) {
+      const ltvCac = ltv / blendedCAC;
+      const stLtv = statusNorm(ltvCac, 3, 2);
+      html += kpiCard('LTV:CAC ratio', fmtMul(ltvCac), 'Target ≥ 3×', stLtv, 'Calculated', null);
+    }
+
+    if (blendedCAC !== null && margin !== null && margin > 0) {
+      const payback = blendedCAC / (aov * margin / 100);
+      const stPay = statusInv(payback, 3, 5);
+      html += kpiCard('Payback period', fmtMon(payback), 'Target ≤ 3 months', stPay, 'Calculated', null);
+    }
+    html += '</div>';
+  }
+
+  document.getElementById('commercial-content').innerHTML = html;
 }
 
-// ── Render Tab 2 ───────────────────────────────────────────────────────────
-function renderTab2() {
-  const kpis = calcKPIs();
-  const month = document.getElementById('selMonth').value;
-  const year  = document.getElementById('selYear').value;
+// ─── Render: Benchmarks ───────────────────────────────────────────
+function renderBenchmarks() {
+  const BENCH_MAX = {
+    'Meta CPC': 1.00, 'Meta CTR': 5, 'Meta CPM': 20, 'Meta ROAS': 8, 'Meta Click-to-LPV': 100,
+    'Google CPC': 5.00, 'Google CTR': 10, 'Search IS': 30, 'Lost IS rank': 100, 'Brand impressions': 20000,
+    'Google ROAS': 8, 'TikTok CPC': 2.00, 'TikTok CTR': 5, 'TikTok video view rate': 50, 'TikTok ROAS': 8,
+    'Engagement rate': 50, 'Store locator rate': 20, 'Email open rate': 60, 'Email click rate': 8,
+    'Email unsub rate': 1, 'IG saves': 100, 'LTV:CAC': 8, 'Payback period': 12,
+  };
 
-  // Health bar — 6 tracked KPIs
-  const tracked = ['engRate','storeRate','cpc','lpvRate','emailOpen','igSaves'];
-  let green = 0, amber = 0, red = 0, nodata = 0;
-  tracked.forEach(k => {
-    const s = kpis[k].status;
-    if (s === 'green') green++;
-    else if (s === 'amber') amber++;
-    else if (s === 'red') red++;
-    else nodata++;
-  });
-  const total = 6;
-  document.getElementById('hbGreen').style.width = (green / total * 100) + '%';
-  document.getElementById('hbAmber').style.width = (amber / total * 100) + '%';
-  document.getElementById('hbRed').style.width   = (red   / total * 100) + '%';
-  document.getElementById('hbGrey').style.width  = (nodata/ total * 100) + '%';
+  const rows = [];
 
-  let summary = '';
-  if (green + amber + red === 0) {
-    summary = 'Enter your numbers to see your results.';
-  } else {
-    const parts = [];
-    if (green) parts.push(`<strong>${green} on track</strong>`);
-    if (amber) parts.push(`<strong>${amber} need${amber === 1 ? 's' : ''} attention</strong>`);
-    if (red)   parts.push(`<strong>${red} below target</strong>`);
-    if (nodata) parts.push(`${nodata} waiting for data`);
-    summary = parts.join(' · ') + ` · Month: ${month} ${year}`;
-  }
-  document.getElementById('healthSummary').innerHTML = summary;
-
-  // Result cards
-  document.getElementById('rc-engRate').innerHTML   = resultCardHTML('Website engagement rate', kpis.engRate.display, kpis.engRate.target, kpis.engRate.status);
-  document.getElementById('rc-storeRate').innerHTML = resultCardHTML('Store locator visit rate', kpis.storeRate.display, kpis.storeRate.target, kpis.storeRate.status);
-  document.getElementById('rc-sessions').innerHTML  = resultCardHTML('Total website sessions', kpis.sessions.display, null, kpis.sessions.status);
-  document.getElementById('rc-cpc').innerHTML       = resultCardHTML('Cost per click', kpis.cpc.display, kpis.cpc.target, kpis.cpc.status);
-  document.getElementById('rc-lpvRate').innerHTML   = resultCardHTML('Ad click-to-page-load rate', kpis.lpvRate.display, kpis.lpvRate.target, kpis.lpvRate.status);
-  document.getElementById('rc-metaSpend').innerHTML = resultCardHTML('Total ad spend', kpis.metaSpend.display, null, kpis.metaSpend.status);
-  document.getElementById('rc-emailOpen').innerHTML = resultCardHTML('Email open rate', kpis.emailOpen.display, kpis.emailOpen.target, kpis.emailOpen.status);
-  document.getElementById('rc-igSaves').innerHTML   = resultCardHTML('Instagram saves', kpis.igSaves.display, kpis.igSaves.target, kpis.igSaves.status);
-  document.getElementById('rc-fbClicks').innerHTML  = resultCardHTML('Facebook post clicks', kpis.fbClicks.display, null, kpis.fbClicks.status);
-
-  // Business results
-  const bizSection = document.getElementById('businessResultsSection');
-  const bizGrid    = document.getElementById('businessResultsGrid');
-  if (kpis._showBiz && kpis._bizCards.length > 0) {
-    bizSection.style.display = '';
-    bizGrid.innerHTML = kpis._bizCards.map(c =>
-      `<div class="result-card">${resultCardHTML(c.label, c.display, c.target, c.status)}</div>`
-    ).join('');
-  } else {
-    bizSection.style.display = 'none';
-  }
-}
-
-// ── Render Tab 3 ───────────────────────────────────────────────────────────
-function renderTab3() {
-  const kpis  = calcKPIs();
-  const month = document.getElementById('selMonth').value;
-  const year  = document.getElementById('selYear').value;
-
-  const explanations = [
-    {
-      key: 'engRate',
-      icon: '📊',
-      name: 'Website engagement rate',
-      result: kpis.engRate.display,
-      target: '≥ 20%',
-      body: (k) => {
-        const x = k.value !== null ? k.display : 'your result';
-        return `Of everyone who visited the GluteGuard website, ${x} did something meaningful — clicked a button, scrolled through content, or spent real time reading. A low rate usually means the homepage isn't immediately clear about what GluteGuard does and who it's for.`;
-      },
-      action: 'Focus on the homepage first impression — make it immediately obvious what GluteGuard does and who it helps within the first 5 seconds of landing.',
-    },
-    {
-      key: 'storeRate',
-      icon: '📍',
-      name: 'Store locator visit rate',
-      result: kpis.storeRate.display,
-      target: '≥ 1% of sessions',
-      body: (k) => {
-        const x = k.value !== null ? k.display : 'your result';
-        return `${x} of website visitors looked for somewhere to buy the product in a store. For a pharmacy-stocked health product, this is one of the most important signals — it shows people moving from 'interested' to 'where can I get this?'`;
-      },
-      action: "Make sure the 'where to buy' page is easy to find from the homepage — it should be one click away, not buried in a menu.",
-    },
-    {
-      key: 'cpc',
-      icon: '💸',
-      name: 'Cost per click',
-      result: kpis.cpc.display,
-      target: '≤ $0.30',
-      body: (k) => {
-        const x = k.value !== null ? k.display : 'your result';
-        return `Every time someone clicked on a GluteGuard ad on Facebook or Instagram, it cost ${x}. The target for this audience is under $0.30 — which means the budget goes further and more people see the brand without increasing spend.`;
-      },
-      action: 'Fresh ad creative — new images and updated copy — usually brings cost per click down significantly. Flag this with Hedgehog for a creative refresh.',
-    },
-    {
-      key: 'lpvRate',
-      icon: '🔗',
-      name: 'Ad click-to-page-load rate',
-      result: kpis.lpvRate.display,
-      target: '≥ 60%',
-      body: (k) => {
-        const x = k.value !== null ? k.display : 'your result';
-        return `${x} of people who clicked an ad waited for the page to fully load. The gap between clicks and page loads is usually caused by slow load times on mobile. Below 60% suggests the landing page may need a speed check.`;
-      },
-      action: 'Ask Hedgehog to run a Google PageSpeed test on the main landing page. Mobile load speed is the most common cause of this gap.',
-    },
-    {
-      key: 'emailOpen',
-      icon: '✉️',
-      name: 'Email open rate',
-      result: kpis.emailOpen.display,
-      target: '≥ 35%',
-      body: (k) => {
-        const x = k.value !== null ? k.display : 'your result';
-        return `${x} of email subscribers opened at least one email this month. The health and wellness industry average sits around 27%, so the 35% target reflects the engaged, high-trust audience GluteGuard has built. A strong open rate means subscribers genuinely want to hear from the brand.`;
-      },
-      action: 'Test subject lines — question-format and numbers in subject lines tend to lift open rates for health audiences. Share examples with Hedgehog for review.',
-    },
-    {
-      key: 'igSaves',
-      icon: '🔖',
-      name: 'Instagram saves',
-      result: kpis.igSaves.display,
-      target: '≥ 25/month',
-      body: (k) => {
-        const x = k.value !== null ? fmt(k.value, 'whole') : 'your result';
-        return `${x} people saved a GluteGuard post this month. Saves are the most valuable Instagram signal — it means someone liked the content enough to come back to it later. Much stronger than a like or comment.`;
-      },
-      action: "Posts that earn saves in health niches: recipes, 'foods to avoid' lists, and symptom-relief stories. Plan more of these in next month's content calendar.",
-    },
-  ];
-
-  const html = explanations.map(exp => {
-    const kpi    = kpis[exp.key];
-    const status = kpi.status;
-    const showAction = (status === 'amber' || status === 'red') && kpi.value !== null;
-
-    return `
-      <div class="explain-card">
-        <div class="explain-header">
-          <div class="explain-name">
-            <span class="explain-icon">${exp.icon}</span>
-            ${exp.name}
-          </div>
-          <span class="badge ${statusClass(status)}">${statusLabel(status)}</span>
-        </div>
-        <div class="explain-meta">Your result: <strong>${exp.result}</strong> &nbsp;·&nbsp; Target: ${exp.target}</div>
-        <div class="explain-body">${exp.body(kpi)}</div>
-        ${showAction ? `<div class="explain-action">→ ${exp.action}</div>` : ''}
+  function addRow(name, value, fmtVal, target, status, maxKey, invertBar) {
+    if (value === null) return;
+    const maxV = BENCH_MAX[maxKey] || 100;
+    let fillPct;
+    if (invertBar) {
+      // For inverted KPIs (lower = better), bar shows how "bad" the value is relative to max
+      fillPct = Math.min(100, value / maxV * 100);
+    } else {
+      fillPct = Math.min(100, value / maxV * 100);
+    }
+    let barColor = '#6B7280';
+    if (status === 'green') barColor = 'var(--status-green-txt)';
+    else if (status === 'amber') barColor = '#D97706';
+    else if (status === 'red') barColor = 'var(--gg-red)';
+    else if (status === 'info') barColor = 'var(--gg-blue)';
+    rows.push(`<div class="bench-row">
+      <div class="bench-left">
+        <div class="bench-name">${name}</div>
+        <div class="bench-sub">${target}</div>
       </div>
-    `;
-  }).join('');
+      <div class="bench-right">
+        <div class="bench-val">${fmtVal}</div>
+        <div class="bench-bar-wrap"><div class="bench-bar-fill" style="width:${fillPct.toFixed(1)}%;background:${barColor}"></div></div>
+      </div>
+    </div>`);
+  }
 
-  document.getElementById('explainCards').innerHTML = html;
+  // Website
+  {
+    const er = v('engRate');
+    if (er !== null) addRow('Engagement rate', er, fmtPct(er), 'Target ≥ 20% · GA4', statusNorm(er,20,15), 'Engagement rate', false);
+    const sl = v('storeLocator'), sess = v('sessions');
+    if (sl !== null && sess !== null && sess > 0) {
+      const slr = sl / sess * 100;
+      addRow('Store locator rate', slr, fmtPct(slr), 'Target ≥ 1% · GA4', statusNorm(slr,1,0.5), 'Store locator rate', false);
+    }
+  }
+
+  // Meta
+  if (chState.meta) {
+    const sp = v('metaSpend'), cl = v('metaClicks'), im = v('metaImps');
+    const cpm = v('metaCPM'), lpv = v('metaLPV'), rev = v('metaRev');
+    if (sp !== null && cl !== null && cl > 0) {
+      const cpc = sp/cl;
+      addRow('Meta CPC', cpc, fmtCur(cpc), 'Target ≤ $0.30 · Meta Ads Manager', statusInv(cpc,0.30,0.50), 'Meta CPC', true);
+    }
+    if (cl !== null && im !== null && im > 0) {
+      const ctr = cl/im*100;
+      addRow('Meta CTR', ctr, fmtPct(ctr), 'Target ≥ 1.5% · Meta Ads Manager', statusNorm(ctr,1.5,0.8), 'Meta CTR', false);
+    }
+    if (cpm !== null) addRow('Meta CPM', cpm, fmtCur(cpm), 'Target ≤ $8.00 · Meta Ads Manager', statusInv(cpm,8,12), 'Meta CPM', true);
+    if (lpv !== null && cl !== null && cl > 0) {
+      const lpvr = lpv/cl*100;
+      addRow('Meta Click-to-LPV', lpvr, fmtPct(lpvr), 'Target ≥ 60% · Meta Ads Manager', statusNorm(lpvr,60,45), 'Meta Click-to-LPV', false);
+    }
+    if (rev !== null && rev > 0 && sp !== null && sp > 0) {
+      const roas = rev/sp;
+      addRow('Meta ROAS', roas, fmtMul(roas), 'Target ≥ 3× · Meta Ads Manager', statusNorm(roas,3,2), 'Meta ROAS', false);
+    }
+  }
+
+  // Google
+  if (chState.google) {
+    const sp = v('gSpend'), cl = v('gClicks'), im = v('gImps');
+    const sis = v('searchIS'), lis = v('lostIS'), bi = v('brandImps'), rev = v('gRev');
+    if (sp !== null && cl !== null && cl > 0) {
+      const cpc = sp/cl;
+      addRow('Google CPC', cpc, fmtCur(cpc), 'Target ≤ $1.50 · Google Ads', statusInv(cpc,1.5,2.5), 'Google CPC', true);
+    }
+    if (cl !== null && im !== null && im > 0) {
+      const ctr = cl/im*100;
+      addRow('Google CTR', ctr, fmtPct(ctr), 'Target ≥ 3% · Google Ads', statusNorm(ctr,3,1.5), 'Google CTR', false);
+    }
+    if (sis !== null) addRow('Search IS', sis, fmtPct(sis), 'Target ≥ 10% · Google Ads', statusNorm(sis,10,6), 'Search IS', false);
+    if (lis !== null) addRow('Lost IS rank', lis, fmtPct(lis), 'Target < 70% · Google Ads', statusInvStrict(lis,70,80), 'Lost IS rank', true);
+    if (bi !== null) addRow('Brand impressions', bi, fmtNum(bi), 'Target ≥ 7,500 · Google Search Console', statusNorm(bi,7500,5000), 'Brand impressions', false);
+    if (rev !== null && rev > 0 && sp !== null && sp > 0) {
+      const roas = rev/sp;
+      addRow('Google ROAS', roas, fmtMul(roas), 'Target ≥ 3× · Google Ads', statusNorm(roas,3,2), 'Google ROAS', false);
+    }
+  }
+
+  // TikTok
+  if (chState.tiktok) {
+    const sp = v('ttSpend'), cl = v('ttClicks'), im = v('ttImps');
+    const vv = v('ttViews'), rev = v('ttRev');
+    if (sp !== null && cl !== null && cl > 0) {
+      const cpc = sp/cl;
+      addRow('TikTok CPC', cpc, fmtCur(cpc), 'Target ≤ $0.50 · TikTok Ads Manager', statusInv(cpc,0.50,1.00), 'TikTok CPC', true);
+    }
+    if (cl !== null && im !== null && im > 0) {
+      const ctr = cl/im*100;
+      addRow('TikTok CTR', ctr, fmtPct(ctr), 'Target ≥ 1% · TikTok Ads Manager', statusNorm(ctr,1,0.5), 'TikTok CTR', false);
+    }
+    if (vv !== null && im !== null && im > 0) {
+      const vvr = vv/im*100;
+      addRow('TikTok video view rate', vvr, fmtPct(vvr), 'Target ≥ 20% · TikTok Ads Manager', statusNorm(vvr,20,10), 'TikTok video view rate', false);
+    }
+    if (rev !== null && rev > 0 && sp !== null && sp > 0) {
+      const roas = rev/sp;
+      addRow('TikTok ROAS', roas, fmtMul(roas), 'Target ≥ 2× · TikTok Ads Manager', statusNorm(roas,2,1.5), 'TikTok ROAS', false);
+    }
+  }
+
+  // Email
+  if (chState.email) {
+    const eo = v('emailOpen'), ec = v('emailClick'), eu = v('emailUnsub');
+    if (eo !== null) addRow('Email open rate', eo, fmtPct(eo), 'Target ≥ 35% · Email platform', statusNorm(eo,35,26.84), 'Email open rate', false);
+    if (ec !== null) addRow('Email click rate', ec, fmtPct(ec), 'Target ≥ 2.5% · Email platform', statusNorm(ec,2.5,1.5), 'Email click rate', false);
+    if (eu !== null) addRow('Email unsub rate', eu, fmtPct(eu), 'Target ≤ 0.3% · Email platform', statusInv(eu,0.3,0.5), 'Email unsub rate', true);
+  }
+
+  // Organic social
+  if (chState.social) {
+    const igs = v('igSaves');
+    if (igs !== null) addRow('IG saves', igs, fmtNum(igs), 'Target ≥ 25/month · Meta Insights', statusNorm(igs,25,15), 'IG saves', false);
+  }
+
+  // LTV:CAC and payback from commercial
+  {
+    const orders = v('orders'), aov = v('aov'), newC = v('newCust'), retC = v('retCust');
+    const margin = v('margin'), lifespan = v('lifespan');
+    const metaSpend = v('metaSpend'), gSpend = v('gSpend'), ttSpend = v('ttSpend');
+    let totalSpend = 0, spendCount = 0;
+    if (chState.meta   && metaSpend !== null) { totalSpend += metaSpend; spendCount++; }
+    if (chState.google && gSpend    !== null) { totalSpend += gSpend;    spendCount++; }
+    if (chState.tiktok && ttSpend   !== null) { totalSpend += ttSpend;   spendCount++; }
+    const totalCust = (newC !== null && retC !== null) ? newC + retC : null;
+    let blendedCAC = null;
+    if (newC !== null && newC > 0 && spendCount > 0) blendedCAC = totalSpend / newC;
+    if (aov !== null && orders !== null && totalCust !== null && totalCust > 0 && lifespan !== null && blendedCAC !== null && blendedCAC > 0) {
+      const ltv = aov * (orders / totalCust) * lifespan;
+      const ltvCac = ltv / blendedCAC;
+      addRow('LTV:CAC', ltvCac, fmtMul(ltvCac), 'Target ≥ 3× · Calculated', statusNorm(ltvCac,3,2), 'LTV:CAC', false);
+    }
+    if (blendedCAC !== null && margin !== null && margin > 0 && aov !== null) {
+      const payback = blendedCAC / (aov * margin / 100);
+      addRow('Payback period', payback, fmtMon(payback), 'Target ≤ 3 months · Calculated', statusInv(payback,3,5), 'Payback period', true);
+    }
+  }
+
+  const container = document.getElementById('benchmarks-content');
+  if (rows.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-hint);font-size:13px;padding:12px 0">Enter data in the Inputs tab to see your benchmarks.</p>';
+  } else {
+    container.innerHTML = rows.join('');
+  }
 }
-
-// ── Share email ────────────────────────────────────────────────────────────
-function openShareEmail() {
-  const month = document.getElementById('selMonth').value;
-  const year  = document.getElementById('selYear').value;
-  const subj  = encodeURIComponent(`GluteGuard KPI Check-in ${month} ${year}`);
-  const body  = encodeURIComponent('Hi Hedgehog,\n\nPlease find our monthly KPI check-in results below:\n\n');
-  window.location.href = `mailto:hello@hedgehogmarketing.com.au?subject=${subj}&body=${body}`;
-}
-
-// ── Initial render for Tab 2 on page load ─────────────────────────────────
-renderTab2();
 </script>
 </body>
 </html>
