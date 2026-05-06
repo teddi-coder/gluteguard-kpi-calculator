@@ -503,6 +503,10 @@ document.querySelectorAll('.ch-pill').forEach(btn => {
     btn.classList.toggle('on', chState[ch]);
     const sec = CH_SECTIONS[ch];
     if (sec) document.getElementById(sec).style.display = chState[ch] ? '' : 'none';
+    // Re-render active results/benchmarks tab so health bar stays in sync
+    const activeTab = document.querySelector('.tab-btn.active')?.dataset?.tab;
+    if (activeTab === 'results') renderResults();
+    else if (activeTab === 'benchmarks') renderBenchmarks();
   });
 });
 
