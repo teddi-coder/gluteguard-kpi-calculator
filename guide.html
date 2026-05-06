@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GluteGuard KPI Calculator — Team Guide · Hedgehog Marketing</title>
+<style>
+:root {
+  --hh-black:      #1B1918;
+  --hh-grey:       #F1F1F1;
+  --hh-blue:       #7DD3FC;
+  --hh-blue-dk:    #0369A1;
+  --hh-green:      #65E499;
+  --hh-green-dk:   #166534;
+  --hh-yellow:     #F4F7A6;
+  --hh-yellow-dk:  #713F12;
+  --hh-pink:       #FFA8D1;
+  --bg:            #F1F1F1;
+  --surface:       #FFFFFF;
+  --text:          #1B1918;
+  --text-muted:    #6B7280;
+  --border:        #E5E7EB;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 48px;
+}
+
+/* Header banner */
+.header-banner {
+  background: var(--hh-black);
+  padding: 28px 24px 24px;
+  position: relative;
+}
+
+.header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-titles h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.header-titles p {
+  font-size: 13px;
+  color: #9CA3AF;
+  margin-top: 5px;
+}
+
+.badge-internal {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--hh-yellow);
+  color: var(--hh-yellow-dk);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Back link */
+.back-link-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.back-link {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.back-link:hover { color: var(--text); }
+
+/* Main content */
+.content {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section */
+.section {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.section p:last-child { margin-bottom: 0; }
+
+/* Callout boxes */
+.callout {
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+
+.callout-warning {
+  background: var(--hh-yellow);
+  border-left: 3px solid var(--hh-black);
+  color: var(--hh-yellow-dk);
+}
+
+.callout-tip {
+  background: #E0F2FE;
+  border-left: 3px solid var(--hh-blue);
+  color: var(--hh-blue-dk);
+}
+
+.callout strong { font-weight: 700; }
+
+/* How it works table */
+.how-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.how-table td {
+  padding: 14px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.how-table tr:last-child td { border-bottom: none; }
+
+.how-table td.tab-label {
+  width: 90px;
+  background: var(--hh-black);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.how-table td.tab-desc strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.how-table td.tab-desc span {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* KPI reference table */
+.kpi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.kpi-table th {
+  background: var(--hh-black);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.kpi-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.kpi-table tr:last-child td { border-bottom: none; }
+.kpi-table tr:nth-child(even) td { background: #FAFAFA; }
+
+.kpi-table td.source { color: var(--text-muted); font-size: 12px; }
+.kpi-table td.target { font-weight: 600; font-size: 13px; }
+
+.badge-kpi {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-kpi-green { background: var(--hh-green); color: var(--hh-green-dk); }
+.badge-kpi-amber { background: var(--hh-yellow); color: var(--hh-yellow-dk); }
+
+.table-caption {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* When to use — definition list style */
+.def-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.def-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.def-list .def-icon { font-size: 16px; flex-shrink: 0; }
+.def-list .def-label { font-weight: 700; min-width: 80px; }
+.def-list .def-val { color: var(--text-muted); }
+
+/* Our role — numbered list */
+.numbered-list {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.numbered-list li {
+  counter-increment: step;
+  display: flex;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  align-items: flex-start;
+}
+
+.numbered-list li::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--hh-black);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Why these targets — card grid */
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.target-card {
+  background: var(--hh-grey);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.target-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.target-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Coming next bullets */
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.bullet-list li {
+  font-size: 14px;
+  color: var(--text);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.bullet-list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.muted-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* Footer */
+.page-footer {
+  max-width: 760px;
+  margin: 24px auto 0;
+  padding: 20px 24px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .header-inner { flex-direction: column; gap: 10px; }
+  .content { padding: 0 16px; }
+  .back-link-wrap { padding: 12px 16px; }
+  .section { padding: 18px 16px; }
+  .target-grid { grid-template-columns: 1fr; }
+  .kpi-table th, .kpi-table td { padding: 9px 10px; }
+  .how-table td { padding: 12px; }
+  .how-table td.tab-label { width: 70px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header banner -->
+<div class="header-banner">
+  <div class="header-inner">
+    <div class="header-titles">
+      <h1>GluteGuard KPI calculator — team guide</h1>
+      <p>Internal reference · Hedgehog Marketing</p>
+    </div>
+    <span class="badge-internal">Internal use only</span>
+  </div>
+</div>
+
+<!-- Back link -->
+<div class="back-link-wrap">
+  <a href="index.html" class="back-link">← Back to calculator</a>
+</div>
+
+<div class="content">
+
+  <!-- 1. What is this tool? -->
+  <div class="section">
+    <div class="section-title">What is this tool?</div>
+    <p>The GluteGuard KPI Calculator is a hosted web page we share with the GluteGuard team so they can self-check their marketing performance each month. They enter their own numbers, and the tool tells them — in plain language — whether each metric is on track, needs attention, or is below target.</p>
+    <p>It's not a deep-dive reporting tool. It's a monthly sense-check that keeps GluteGuard informed between our planning reports and prompts them to raise anything that looks off.</p>
+    <div class="callout callout-warning">
+      <strong>Important:</strong> The targets in this tool are indicative benchmarks for GluteGuard's audience — they are NOT the same as the KPIs in our monthly planning reports. They're a directional check, not a performance contract.
+    </div>
+  </div>
+
+  <!-- 2. How the tool works -->
+  <div class="section">
+    <div class="section-title">How the tool works</div>
+    <table class="how-table">
+      <tbody>
+        <tr>
+          <td class="tab-label">Tab 1</td>
+          <td class="tab-desc">
+            <strong>Enter your numbers</strong>
+            <span>GluteGuard fills in all their metrics — website sessions, ad spend, email open rate, etc. Each field has a hint showing exactly where to find the number.</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="tab-label">Tab 2</td>
+          <td class="tab-desc">
+            <strong>How are we tracking?</strong>
+            <span>Auto-calculated results with a red/amber/green status badge per KPI. A health bar at the top shows overall account health at a glance.</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="tab-label">Tab 3</td>
+          <td class="tab-desc">
+            <strong>What does this mean?</strong>
+            <span>Plain-English explanation of each KPI and — if a metric is off track — a specific suggested action they can take or raise with Hedgehog.</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. KPI reference -->
+  <div class="section">
+    <div class="section-title">KPI reference</div>
+    <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">The six KPIs with pass/fail status. Business result fields (orders, AOV, customer split) are optional — no targets are set against them.</p>
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th>KPI</th>
+          <th>Where to find it</th>
+          <th>Monthly target</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Website engagement rate</td>
+          <td class="source">GA4 → Engagement overview</td>
+          <td class="target">≥ 20%</td>
+          <td><span class="badge-kpi badge-kpi-amber">Amber</span></td>
+        </tr>
+        <tr>
+          <td>Store locator visit rate</td>
+          <td class="source">GA4 → calculated by the tool</td>
+          <td class="target">≥ 1% of sessions</td>
+          <td><span class="badge-kpi badge-kpi-green">Green</span></td>
+        </tr>
+        <tr>
+          <td>Cost per ad click</td>
+          <td class="source">Meta Ads Manager</td>
+          <td class="target">≤ $0.30</td>
+          <td><span class="badge-kpi badge-kpi-green">Green</span></td>
+        </tr>
+        <tr>
+          <td>Ad click-to-page-load rate</td>
+          <td class="source">Meta Ads Manager</td>
+          <td class="target">≥ 60%</td>
+          <td><span class="badge-kpi badge-kpi-green">Green</span></td>
+        </tr>
+        <tr>
+          <td>Email open rate</td>
+          <td class="source">Email platform (Klaviyo / Kit)</td>
+          <td class="target">≥ 35%</td>
+          <td><span class="badge-kpi badge-kpi-green">Green</span></td>
+        </tr>
+        <tr>
+          <td>Instagram saves</td>
+          <td class="source">Meta Insights</td>
+          <td class="target">≥ 25/month</td>
+          <td><span class="badge-kpi badge-kpi-green">Green</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Status shown is from March 2026. Resets each month when GluteGuard enters new data.</p>
+  </div>
+
+  <!-- 4. When GluteGuard should use it -->
+  <div class="section">
+    <div class="section-title">When GluteGuard should use it</div>
+    <p>Suggest they run it at the start of each month using the previous month's data — before our planning call where possible, so they arrive with context.</p>
+    <ul class="def-list">
+      <li>
+        <span class="def-icon">📅</span>
+        <span class="def-label">Timing</span>
+        <span class="def-val">First week of the month</span>
+      </li>
+      <li>
+        <span class="def-icon">🔁</span>
+        <span class="def-label">Cadence</span>
+        <span class="def-val">Monthly, same time they review their own sales data</span>
+      </li>
+      <li>
+        <span class="def-icon">⏱</span>
+        <span class="def-label">Time</span>
+        <span class="def-val">10–15 minutes if their data is ready</span>
+      </li>
+    </ul>
+    <div class="callout callout-tip">
+      <strong>Pro tip for onboarding:</strong> Walk GluteGuard through the tool on a screen share the first time. Show them where to find each number in GA4, Meta Ads Manager, and their email platform. The hint text in the tool covers it, but seeing it live removes any hesitation.
+    </div>
+  </div>
+
+  <!-- 5. Our role when they share results -->
+  <div class="section">
+    <div class="section-title">Our role when they share results</div>
+    <p>GluteGuard may screenshot their results and share them with us, or raise a specific metric that looks off. When they do:</p>
+    <ol class="numbered-list">
+      <li>Check their inputs first — calculation errors usually come from pulling the wrong number (e.g. using impressions instead of clicks).</li>
+      <li>Cross-reference against the planning report — if a metric is amber in the tool but green in our data, flag the discrepancy and explain why.</li>
+      <li>If a metric is genuinely red for two months running, escalate to Josh for a strategy review before the next planning call.</li>
+      <li>Never adjust the targets in the tool without a conversation with Teddi first — they are set relative to this specific audience.</li>
+    </ol>
+  </div>
+
+  <!-- 6. Why these targets? -->
+  <div class="section">
+    <div class="section-title">Why these targets?</div>
+    <p>These benchmarks were set based on GluteGuard's audience profile — coeliac disease and gluten sensitivity, Australian market, pharmacy-led distribution. They are not generic health ecommerce benchmarks.</p>
+    <div class="target-grid">
+      <div class="target-card">
+        <h4>Meta CPC &lt; $0.30</h4>
+        <p>Reflects an engaged, intent-based health audience. Well below the health niche average of $0.80–$2.50.</p>
+      </div>
+      <div class="target-card">
+        <h4>Email open rate 35%+</h4>
+        <p>Health &amp; wellness average is ~27%. The 35% target reflects GluteGuard's high-trust subscriber base.</p>
+      </div>
+      <div class="target-card">
+        <h4>Store locator rate 1%+</h4>
+        <p>Critical for a pharmacy-distributed product — this tracks intent to purchase in-store, not just browse.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Coming next -->
+  <div class="section">
+    <div class="section-title">Coming next</div>
+    <p>This tool is currently a standalone page. It will be integrated into the Burrow (Hedgehog's client portal), where:</p>
+    <ul class="bullet-list">
+      <li>GluteGuard will access it directly from their client dashboard</li>
+      <li>Monthly results will be saved and viewable as a trend history</li>
+      <li>We'll be able to see their inputs alongside our own reporting data</li>
+    </ul>
+    <p class="muted-note">Teddi is handling the Burrow integration — no action needed from the team. For now, share the URL directly with GluteGuard.</p>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="page-footer">
+  Hedgehog Marketing · Internal use only · hedgehogmarketing.com.au
+</div>
+
+</body>
+</html>
